@@ -1,23 +1,82 @@
-2<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ya ba2rraa❤️</title>
+<title>Ya Hashoura ❤️</title>
 <style>
-body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#ffdde6;font-family:Arial;text-align:center}
-.card{background:white;padding:40px 25px;border-radius:25px;box-shadow:0 10px 30px rgba(0,0,0,.15);max-width:90%}
-h1{font-size:38px;color:#ff2d55;margin:0}
-p{font-size:22px;color:#333}
-.heart{font-size:60px}
+body{margin:0;font-family:Arial;background:#ffdde1;text-align:center;overflow:hidden}
+#boxScreen{position:fixed;inset:0;background:#ffdde1;display:flex;align-items:center;justify-content:center;z-index:100}
+.card{background:white;padding:25px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.2);width:85%;max-width:320px;position:relative;height:220px}
+h2{color:#e91e63}
+button{padding:12px 25px;border:none;border-radius:50px;font-size:18px;font-weight:bold;cursor:pointer}
+#yesBtn{background:#e91e63;color:white}
+#noBtn{background:#ccc;color:#333;position:absolute;transition:0.2s}
+#passScreen,#main{display:none;padding:30px}
+input{padding:12px;border-radius:20px;border:2px solid #e91e63;text-align:center;font-size:18px}
 </style>
 </head>
 <body>
-<div class="card">
-<div class="heart">❤️</div>
-<h1>ba2rett titanic</h1>
-<p>sedyyyyy maa nseet mberehh!</p>
-<p><b>maa tethamasesshh</b><br>ensyyyyy el fekrraa allah hayoo 5altoo✨</p>
+
+<audio id="bgMusic" src="song.mp3" loop></audio>
+
+<!-- 1. BOX ENTA ALB MIN -->
+<div id="boxScreen">
+  <div class="card">
+    <h2>Enta alb min? ❤️</h2>
+    <br><br>
+    <button id="yesBtn" onclick="openSite()">Siraj 😍</button>
+    <button id="noBtn">Ma 7ada 🙄</button>
+  </div>
 </div>
+
+<!-- 2. PASSWORD -->
+<div id="passScreen">
+  <h1 style="color:#e91e63">Ya Hashoura 🎂</h1>
+  <p>7otte l Password la tfoote</p>
+  <input type="password" id="passInput" placeholder="Password...">
+  <br><br>
+  <button id="yesBtn" onclick="checkPass()">Fout ❤️</button>
+  <p id="err" style="color:red"></p>
+</div>
+
+<!-- 3. MAIN -->
+<div id="main">
+  <h1 style="font-size:40px">Ya Hashoura, Eid miladek bi 28! 🎂❤️</h1>
+  <p style="font-size:22px">Ba7ebbik ktirrr! ❤️❤️❤️</p>
+  <div style="font-size:60px">🎂🎈🎁❤️</div>
+</div>
+
+<script>
+let noBtn = document.getElementById('noBtn');
+noBtn.style.left = '55%';
+noBtn.style.top = '140px';
+
+function moveBtn(){
+  let x = Math.random()*70;
+  let y = Math.random()*60 + 20;
+  noBtn.style.left = x + '%';
+  noBtn.style.top = y + '%';
+}
+noBtn.addEventListener('touchstart', moveBtn);
+noBtn.addEventListener('mouseover', moveBtn);
+noBtn.addEventListener('click', moveBtn);
+
+function openSite(){
+  document.getElementById('bgMusic').play();
+  document.getElementById('boxScreen').style.display='none';
+  document.getElementById('passScreen').style.display='block';
+  document.body.style.overflow='auto';
+}
+function checkPass(){
+  let p = document.getElementById('passInput').value;
+  if(p === '1234'){ // GHAYYIR L PASSWORD HON
+    document.getElementById('passScreen').style.display='none';
+    document.getElementById('main').style.display='block';
+  } else {
+    document.getElementById('err').innerText = 'Ghalat! Jarrebe marra tenye 😜';
+  }
+}
+</script>
 </body>
 </html>

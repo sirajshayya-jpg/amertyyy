@@ -310,6 +310,80 @@ function openGate(){
   var bg = document.getElementById('bgMusic');
   if(bg){ bg.play().catch(function(){}); }
 }
+/* 💐 PICK YOUR BOUQUET */
+
+var bouquetPicked = [];
+var bouquetFlowers = [
+  {e:"🌹", n:"Warde Hamra", m:"Ya3ne ente ktir special"},
+  {e:"🌸", n:"Warde Zaher", m:"Ya3ne dahktik 7elwe"},
+  {e:"🌷", n:"Tulip", m:"Ya3ne ente 7anoune"},
+  {e:"🌻", n:"Sunflower", m:"Ya3ne ente betdawwe l nhar"},
+  {e:"💜", n:"Lavender", m:"Ya3ne ente bterayy7e l alb"},
+  {e:"🌼", n:"Daisy", m:"Ya3ne ente pure w taybe"}
+];
+
+var bStyle = document.createElement("style");
+bStyle.innerHTML = `
+.b-flower{font-size:55px;background:#fff;border:3px solid #ffd1e3;border-radius:18px;padding:10px;margin:6px;cursor:pointer}
+.b-flower.picked{border-color:#ff5c9a;background:#ffe6f0;transform:scale(1.05)}
+.b-btn{background:#ff5c9a;color:white;border:none;padding:12px 22px;border-radius:20px;font-size:17px;font-weight:bold;margin-top:10px}
+`;
+document.head.appendChild(bStyle);
+
+var bPage = document.createElement("div");
+bPage.className = "card hidden";
+bPage.id = "pageBouquet";
+bPage.innerHTML = `
+  <div style="font-size:55px">💐</div>
+  <h1 style="color:#ff7aa8">Pick Your Bouquet 💐</h1>
+  <p>Na2e 3 wared la ta3mle a7la bouquet!</p>
+  <div id="bFlowers" style="display:flex;flex-wrap:wrap;justify-content:center"></div>
+  <div id="bResult" style="font-size:40px;min-height:60px;margin-top:10px"></div>
+  <p id="bText"></p>
+  <button class="b-btn" onclick="finishBouquet()">Finish My Bouquet 💐</button>
+  <p style="margin-top:15px">Made with love, for Thouraya 💗</p>
+`;
+document.body.appendChild(bPage);
+
+var bBtn = document.createElement("button");
+bBtn.innerText = "Next: Pick Your Bouquet 💐 ➡️";
+bBtn.onclick = goBouquet;
+document.getElementById("pageClaw").appendChild(bBtn);
+
+function goBouquet(){
+  document.getElementById("pageClaw").classList.add("hidden");
+  document.getElementById("pageBouquet").classList.remove("hidden");
+  window.scrollTo(0,0);
+  renderBouquet();
+}
+
+function renderBouquet(){
+  var box = document.getElementById("bFlowers");
+  box.innerHTML = "";
+  bouquetFlowers.forEach(function(f,i){
+    var d = document.createElement("div");
+    d.className = "b-flower" + (bouquetPicked.includes(i) ? " picked" : "");
+    d.innerText = f.e;
+    d.onclick = function(){
+      if(bouquetPicked.includes(i)){
+        bouquetPicked = bouquetPicked.filter(x=>x!==i);
+      } else {
+        if(bouquetPicked.length >= 3){ alert("Na2et 3 already! Shele wehde la tbadle"); return; }
+        bouquetPicked.push(i);
+      }
+      renderBouquet();
+      document.getElementById("bResult").innerText = bouquetPicked.map(x=>bouquetFlowers[x].e).join(" ");
+    };
+    box.appendChild(d);
+  });
+}
+
+function finishBouquet(){
+  if(bouquetPicked.length < 3){ alert("Na2e 3 wared abel! 💐"); return; }
+  var msg = bouquetPicked.map(x=> bouquetFlowers[x].e + " " + bouquetFlowers[x].n + " : " + bouquetFlowers[x].m).join("<br>");
+  document.getElementById("bText").innerHTML = "<b>Your Bouquet is Ready!</b><br><br>" + msg + "<br><br>Happy Birthday Thouraya! 💐💖";
+  if(typeof startConfetti === "function") startConfetti();
+}
 </script>
 </body>
 </html>
